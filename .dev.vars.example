@@ -9,6 +9,10 @@ ADMIN_PASSWORD=change-me-now
 VOIPMS_API_USERNAME=
 VOIPMS_API_PASSWORD=
 
+# Encrypts the voip.ms reseller client password before it is stored in D1.
+# Use at least 16 characters. Do not reuse the API password.
+VOIPMS_CLIENT_PASSWORD_KEY=
+
 # Stripe test-mode keys. Use a restricted key when possible.
 STRIPE_SECRET_KEY=
 STRIPE_WEBHOOK_SECRET=

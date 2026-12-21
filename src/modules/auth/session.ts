@@ -1,6 +1,7 @@
 import { hashPassword, nowIso, randomId, randomToken, sha256Hex, verifyPassword } from "../../crypto";
 import { APP_CONFIG, secret } from "../../config";
 import type { User } from "../../types";
+import { USER_COLUMNS, USER_COLUMNS_QUALIFIED } from "./user-columns";
 
 const COOKIE = APP_CONFIG.sessionCookie;
 const SESSION_DAYS = 14;
@@ -71,7 +72,7 @@ export async function userFromRequest(env: Env, request: Request): Promise<User 
   const token = readCookie(request, COOKIE);
   if (!token) return null;
   const row = await env.DB.prepare(
-    `SELECT users.* FROM sessions
+    `SELECT ${USER_COLUMNS_QUALIFIED} FROM sessions
      JOIN users ON users.id = sessions.user_id
      WHERE sessions.token_hash = ? AND sessions.expires_at > ?`,
   )
@@ -81,7 +82,7 @@ export async function userFromRequest(env: Env, request: Request): Promise<User 
 }
 
 export async function authenticate(env: Env, email: string, password: string): Promise<User | null> {
-  const user = await env.DB.prepare("SELECT * FROM users WHERE email = ?")
+  const user = await env.DB.prepare(`SELECT ${USER_COLUMNS} FROM users WHERE email = ?`)
     .bind(email.trim().toLowerCase())
     .first<User>();
   if (!user) return null;

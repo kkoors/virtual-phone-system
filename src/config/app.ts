@@ -4,7 +4,8 @@ export type SecretName =
   | "VOIPMS_API_USERNAME"
   | "VOIPMS_API_PASSWORD"
   | "STRIPE_SECRET_KEY"
-  | "STRIPE_WEBHOOK_SECRET";
+  | "STRIPE_WEBHOOK_SECRET"
+  | "VOIPMS_CLIENT_PASSWORD_KEY";
 
 export const APP_CONFIG = {
   defaultName: "Virtual Phone",
@@ -26,6 +27,11 @@ export function missingVoipms(env: Env): string[] {
 
 export function missingStripe(env: Env): string[] {
   return (["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"] as SecretName[]).filter((name) => !secret(env, name));
+}
+
+export function clientPasswordKey(env: Env): string | undefined {
+  const value = secret(env, "VOIPMS_CLIENT_PASSWORD_KEY");
+  return value && value.length >= 16 ? value : undefined;
 }
 
 export function purchasesAllowed(env: Env): boolean {

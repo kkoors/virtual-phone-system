@@ -19,6 +19,7 @@ import { renderPage } from "../modules/ui/page";
 import type { AppEnv, Plan, User } from "../types";
 import { asList, isRoutingValue, voipmsCall, voipmsConfigured, VoipMsError } from "../modules/voipms/client";
 import { provisionVoipClient } from "../modules/voipms/provision";
+import { USER_COLUMNS } from "../modules/auth/user-columns";
 
 export const portalRoutes = new Hono<AppEnv>();
 
@@ -165,7 +166,7 @@ portalRoutes.post("/portal/setup", async (c) => {
   )
     .bind(form.first_name, form.last_name, form.company || null, form.phone, form.address, form.city, form.state, form.country, form.zip, nowIso(), user.id)
     .run();
-  const fresh = await c.env.DB.prepare("SELECT * FROM users WHERE id = ?").bind(user.id).first<User>();
+  const fresh = await c.env.DB.prepare(`SELECT ${USER_COLUMNS} FROM users WHERE id = ?`).bind(user.id).first<User>();
   if (!fresh) return c.redirect("/portal/setup");
   if (!canProvision(fresh)) {
     return c.redirect(redirectWith("/portal/setup", "err", "Profile saved. Activate a billing plan before creating the voip.ms client."));

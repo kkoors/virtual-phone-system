@@ -8,6 +8,7 @@ import { renderPage } from "../modules/ui/page";
 import type { AppEnv, Plan, User } from "../types";
 import { explainVoipStatus, voipmsCall, voipmsConfigured, VoipMsError } from "../modules/voipms/client";
 import { provisionVoipClient } from "../modules/voipms/provision";
+import { USER_COLUMNS, USER_COLUMNS_QUALIFIED } from "../modules/auth/user-columns";
 
 export const adminRoutes = new Hono<AppEnv>();
 
@@ -66,6 +67,7 @@ adminRoutes.get("/admin/setup", async (c) => {
     ["VOIPMS_API_PASSWORD", secret(c.env, "VOIPMS_API_PASSWORD") ? "set" : "missing"],
     ["STRIPE_SECRET_KEY", secret(c.env, "STRIPE_SECRET_KEY") ? "set" : "missing"],
     ["STRIPE_WEBHOOK_SECRET", secret(c.env, "STRIPE_WEBHOOK_SECRET") ? "set" : "missing"],
+    ["VOIPMS_CLIENT_PASSWORD_KEY", secret(c.env, "VOIPMS_CLIENT_PASSWORD_KEY") ? "set" : "missing"],
   ];
   return page(
     c,
@@ -134,7 +136,7 @@ adminRoutes.post("/admin/plans/:id", async (c) => savePlan(c, c.req.param("id"))
 
 adminRoutes.get("/admin/clients", async (c) => {
   const result = await c.env.DB.prepare(
-    `SELECT users.*, plans.name AS plan_name FROM users
+    `SELECT ${USER_COLUMNS_QUALIFIED}, plans.name AS plan_name FROM users
      LEFT JOIN plans ON plans.id = users.plan_id
      WHERE users.role = 'client' ORDER BY users.created_at DESC`,
   ).all<User & { plan_name: string | null }>();
@@ -168,7 +170,7 @@ adminRoutes.get("/admin/clients", async (c) => {
 });
 
 adminRoutes.get("/admin/clients/:id", async (c) => {
-  const client = await c.env.DB.prepare("SELECT * FROM users WHERE id = ? AND role = 'client'")
+  const client = await c.env.DB.prepare(`SELECT ${USER_COLUMNS} FROM users WHERE id = ? AND role = 'client'`)
     .bind(c.req.param("id"))
     .first<User>();
   if (!client) return c.redirect(redirectWith("/admin/clients", "err", "Client not found."));
@@ -228,7 +230,7 @@ adminRoutes.post("/admin/clients/:id", async (c) => {
 });
 
 adminRoutes.post("/admin/clients/:id/provision", async (c) => {
-  const client = await c.env.DB.prepare("SELECT * FROM users WHERE id = ? AND role = 'client'")
+  const client = await c.env.DB.prepare(`SELECT ${USER_COLUMNS} FROM users WHERE id = ? AND role = 'client'`)
     .bind(c.req.param("id"))
     .first<User>();
   if (!client) return c.redirect(redirectWith("/admin/clients", "err", "Client not found."));

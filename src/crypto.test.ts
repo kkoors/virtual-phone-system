@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hashPassword, verifyPassword } from "./crypto";
+import { decryptSecret, encryptSecret, hashPassword, isEncryptedSecret, verifyPassword } from "./crypto";
 import { isRoutingValue } from "./modules/voipms/client";
 import { dataTable } from "./modules/ui/table";
 import { isThemeId } from "./config/themes";
@@ -9,6 +9,19 @@ describe("passwords", () => {
     const stored = await hashPassword("correct horse battery");
     expect(await verifyPassword("correct horse battery", stored.salt, stored.hash)).toBe(true);
     expect(await verifyPassword("wrong password", stored.salt, stored.hash)).toBe(false);
+  });
+});
+
+describe("stored secrets", () => {
+  it("encrypts a voip.ms client password so the stored value is not plaintext", async () => {
+    const key = "local-test-encryption-key";
+    const password = "VmSecretValue123";
+    const stored = await encryptSecret(password, key);
+    expect(isEncryptedSecret(stored)).toBe(true);
+    expect(stored).not.toContain(password);
+    expect(await decryptSecret(stored, key)).toBe(password);
+    await expect(decryptSecret(stored, "different-encryption-key")).rejects.toThrow();
+    await expect(decryptSecret(password, key)).rejects.toThrow("not encrypted");
   });
 });
 

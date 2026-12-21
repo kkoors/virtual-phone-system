@@ -54,6 +54,7 @@ Set these with `.dev.vars` locally, or `npx wrangler secret put NAME` on a Worke
 | `ADMIN_PASSWORD` | Operator login password |
 | `VOIPMS_API_USERNAME` | voip.ms account email |
 | `VOIPMS_API_PASSWORD` | voip.ms API password, not the portal password |
+| `VOIPMS_CLIENT_PASSWORD_KEY` | Encrypts the voip.ms reseller client password stored in D1. At least 16 characters |
 | `STRIPE_SECRET_KEY` | Stripe test-mode secret or restricted key |
 | `STRIPE_WEBHOOK_SECRET` | Signing secret for `/stripe/webhook` |
 | `STRIPE_PUBLISHABLE_KEY` | Optional. Checkout is a server redirect and does not need it |
@@ -82,7 +83,7 @@ If US or EU customers will be charged, review Stripe Tax before launch. This app
 - `orderDID` cannot be undone. Keep `VOIPMS_ALLOW_PURCHASES=false` until you intend to buy numbers.
 - IVR greetings need a recording ID that already exists on the voip.ms account.
 - Some feature lists on the reseller account are not fully client-scoped by the API. The portal stores ownership locally and only shows records created through this app.
-- The voip.ms client password created during `signupClient` is stored in D1 so the reseller client can be managed later. Protect the database.
+- The voip.ms client password created during `signupClient` is encrypted with AES-GCM before it is stored in D1. The key is the Worker secret `VOIPMS_CLIENT_PASSWORD_KEY`. The password is not logged or shown in the portal. Portal login passwords stay hashed with PBKDF2.
 
 ## Scripts
 

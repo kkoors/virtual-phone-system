@@ -3,6 +3,7 @@ export {
   appName,
   appUrl,
   defaultPop,
+  clientPasswordKey,
   missingStripe,
   missingVoipms,
   purchasesAllowed,

@@ -1,0 +1,21 @@
+:root,
+[data-theme="paper"] {
+  --ink: #142033;
+  --muted: #5c6b7a;
+  --paper: #f4efe6;
+  --card: #fffdf9;
+  --line: #e2d8c8;
+  --accent: #b8613a;
+  --accent-dark: #8d4526;
+  --accent-ink: #ffffff;
+  --ok: #1f6b4a;
+  --ok-bg: #e5f4ec;
+  --err: #9b2c2c;
+  --notice: #6d341c;
+  --notice-bg: #f8ebe3;
+  --side: #102033;
+  --side-ink: #f4efe6;
+  --side-muted: #c9b8a4;
+  --input: #ffffff;
+  --shadow: transparent;
+}

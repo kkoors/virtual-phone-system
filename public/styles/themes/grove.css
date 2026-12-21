@@ -1,0 +1,20 @@
+[data-theme="grove"] {
+  --ink: #1c2b22;
+  --muted: #5d7266;
+  --paper: #eef3ea;
+  --card: #fbfdf8;
+  --line: #d5e0d2;
+  --accent: #2f6b45;
+  --accent-dark: #215234;
+  --accent-ink: #ffffff;
+  --ok: #1f6b4a;
+  --ok-bg: #e5f4ec;
+  --err: #9b2c2c;
+  --notice: #215234;
+  --notice-bg: #e7f2ea;
+  --side: #1a3326;
+  --side-ink: #f3f8f1;
+  --side-muted: #c5d7c8;
+  --input: #ffffff;
+  --shadow: transparent;
+}

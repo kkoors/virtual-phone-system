@@ -1,0 +1,20 @@
+[data-theme="harbor"] {
+  --ink: #173047;
+  --muted: #5d7184;
+  --paper: #eef3f7;
+  --card: #ffffff;
+  --line: #d5e0e8;
+  --accent: #1f6f9a;
+  --accent-dark: #15557a;
+  --accent-ink: #ffffff;
+  --ok: #1f6b4a;
+  --ok-bg: #e5f4ec;
+  --err: #9b2c2c;
+  --notice: #1d4d68;
+  --notice-bg: #e5f1f7;
+  --side: #123044;
+  --side-ink: #f4f8fb;
+  --side-muted: #b7c9d6;
+  --input: #ffffff;
+  --shadow: transparent;
+}

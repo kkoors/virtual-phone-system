@@ -1,0 +1,20 @@
+[data-theme="midnight"] {
+  --ink: #e7edf4;
+  --muted: #9aabbc;
+  --paper: #10161d;
+  --card: #18212b;
+  --line: #2c3a48;
+  --accent: #d0894c;
+  --accent-dark: #f0c39a;
+  --accent-ink: #1a120c;
+  --ok: #8fd0ae;
+  --ok-bg: #1b3328;
+  --err: #f0a0a0;
+  --notice: #f0c39a;
+  --notice-bg: #2a241c;
+  --side: #0b1016;
+  --side-ink: #e7edf4;
+  --side-muted: #9aabbc;
+  --input: #10161d;
+  --shadow: transparent;
+}

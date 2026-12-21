@@ -2,7 +2,7 @@
 
 Client-facing portal for hosted phone systems on a voip.ms reseller account. Clients sign up, subscribe, order numbers, and configure routing. The operator manages plans, clients, and provisioning.
 
-This first version is meant to run locally on Cloudflare Workers with D1. It is not deployed to production.
+The portal runs on Cloudflare Workers with D1. The Phone System account deploy is `https://virtual-phone-system.phone-system.workers.dev`.
 
 ## What works
 
@@ -42,7 +42,7 @@ npm run dev
 
 Open `http://localhost:8787`. The operator account is created from `ADMIN_EMAIL` and `ADMIN_PASSWORD` on the first request.
 
-The D1 `database_id` in `wrangler.jsonc` is a local placeholder. Before any remote deploy, create a database with `npx wrangler d1 create virtual-phone` and put the real ID in the config. Do not deploy from this pass unless you intend to.
+`wrangler.jsonc` targets the Phone System Cloudflare account (`b14836a7d8f5b07726065385d673ba2a`) and the remote D1 database `virtual-phone` (`9cea4c48-8eeb-44ac-8411-e44adee1963c`). Apply remote migrations with `npx wrangler d1 migrations apply virtual-phone --remote` before relying on a new schema. Keep `VOIPMS_ALLOW_PURCHASES` set to `false` unless you intend to buy numbers.
 
 ## Secrets
 

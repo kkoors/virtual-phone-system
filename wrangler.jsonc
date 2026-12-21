@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "virtual-phone-system",
+  "account_id": "b14836a7d8f5b07726065385d673ba2a",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-21",
   "compatibility_flags": ["nodejs_compat"],
@@ -18,13 +19,13 @@
     {
       "binding": "DB",
       "database_name": "virtual-phone",
-      "database_id": "00000000-0000-4000-8000-000000000001",
+      "database_id": "9cea4c48-8eeb-44ac-8411-e44adee1963c",
       "migrations_dir": "migrations"
     }
   ],
   "vars": {
     "APP_NAME": "Virtual Phone",
-    "APP_URL": "http://localhost:8787",
+    "APP_URL": "https://virtual-phone-system.phone-system.workers.dev",
     "VOIPMS_ALLOW_PURCHASES": "false",
     "VOIPMS_DEFAULT_POP": "1"
   }

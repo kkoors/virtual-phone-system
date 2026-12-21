@@ -1,0 +1,49 @@
+.table-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: 1rem 0;
+}
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.8rem 0.9rem 0;
+}
+.table-toolbar input {
+  min-width: 12rem;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+}
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 0.65rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.data-table th {
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.data-table th[data-sort] {
+  cursor: pointer;
+}
+.data-table th[data-sort]:hover,
+.data-table th[aria-sort="ascending"],
+.data-table th[aria-sort="descending"] {
+  color: var(--ink);
+}
+.data-table tbody tr:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--card));
+}
+.data-table .empty td {
+  color: var(--muted);
+}

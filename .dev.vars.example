@@ -1,0 +1,22 @@
+# Copy to .dev.vars for local development. Never commit real values.
+
+# Bootstrap operator account. Created on first request if no admin exists.
+ADMIN_EMAIL=kevin@example.com
+ADMIN_PASSWORD=change-me-now
+
+# voip.ms reseller API. Enable the API in the voip.ms portal and whitelist the
+# outbound IP shown on /admin/setup (getIP).
+VOIPMS_API_USERNAME=
+VOIPMS_API_PASSWORD=
+
+# Encrypts the voip.ms reseller client password before it is stored in D1.
+# Use at least 16 characters. Do not reuse the API password.
+VOIPMS_CLIENT_PASSWORD_KEY=
+
+# Stripe test-mode keys. Use a restricted key when possible.
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+STRIPE_PUBLISHABLE_KEY=
+
+# Optional. Required only if you want signed session cookies beyond the random token store.
+# SESSION_SECRET=
